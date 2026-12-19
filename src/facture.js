@@ -1,0 +1,21 @@
+import { calculerTotal } from './panier.js'
+import { appliquerCodePromo } from './promo.js'
+import { calculerFrais } from './livraison.js'
+
+function arrondir (valeur) {
+  return Math.round(valeur * 100) / 100
+}
+
+export function calculerFacture (articles, options = {}) {
+  const { code, express = false } = options
+  const sousTotal = calculerTotal(articles)
+  const apresRemise = code ? appliquerCodePromo(sousTotal, code) : sousTotal
+  const frais = calculerFrais(apresRemise, express)
+
+  return {
+    sousTotal: arrondir(sousTotal),
+    apresRemise: arrondir(apresRemise),
+    frais: arrondir(frais),
+    total: arrondir(apresRemise + frais)
+  }
+}
