@@ -29,3 +29,9 @@ describe('retrait en magasin', () => {
     expect(calculerFraisRetrait()).toBe(0)
   })
 })
+
+describe('calculerFrais juste sous le seuil', () => {
+  it('un panier de 49,99 € paie 4,90 € de livraison', () => {
+    expect(calculerFrais(49.99)).toBe(4.9)
+  })
+})
